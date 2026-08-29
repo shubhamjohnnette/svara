@@ -1,22 +1,23 @@
 package com.resuming.svara.dto;
 
-public  class UserDto
-{
-
-    private String username;
+public class UserDto {
+    private String message;
     private boolean status;
 
-    public UserDto(String username, boolean status) {
-        this.username = username;
+    public UserDto() {
+    }
+
+    public UserDto(String message, boolean status) {
+        this.message = message;
         this.status = status;
     }
 
-    public String getUsername() {
-        return username;
+    public String getMessage() {
+        return message;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
+    public void setMessage(String message) {
+        this.message = message;
     }
 
     public boolean isStatus() {
@@ -27,3 +28,4 @@ public  class UserDto
         this.status = status;
     }
 }
+

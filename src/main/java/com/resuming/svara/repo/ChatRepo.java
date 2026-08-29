@@ -1,0 +1,19 @@
+package com.resuming.svara.repo;
+
+import com.resuming.svara.model.Chat;
+import com.resuming.svara.model.Users;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface ChatRepo extends JpaRepository<Chat, String> {
+    List<Chat> findByParticipantsContainingOrderByUpdatedAtDesc(Users user);
+
+    @Query("SELECT c FROM Chat c WHERE :user1 MEMBER OF c.participants AND :user2 MEMBER OF c.participants AND SIZE(c.participants) = 2")
+    Optional<Chat> findDirectChatBetweenUsers(@Param("user1") Users user1, @Param("user2") Users user2);
+}
